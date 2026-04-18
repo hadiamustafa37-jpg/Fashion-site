@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA STUDIO | Minimalist Luxury Fashion</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;1,400&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GLOBAL RESETS --- */
+        :root {
+            --bg-color: #fcfcfc;
+            --text-dark: #1a1a1a;
+            --text-muted: #666;
+            --accent: #d4af37; /* Subtle Gold */
+            --serif-font: 'Merriweather', serif;
+            --sans-serif: 'Montserrat', sans-serif;
+            --section-padding: 100px 5%;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-color); color: var(--text-dark); font-family: var(--sans-serif); -webkit-font-smoothing: antialiased; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+        ul { list-style: none; }
+
+        /* --- COMPONENTS --- */
+        .btn { display: inline-block; padding: 15px 45px; text-transform: uppercase; font-weight: 700; letter-spacing: 2px; font-size: 12px; border: 1px solid var(--text-dark); background: transparent; cursor: pointer; transition: 0.4s ease; }
+        .btn:hover { background: var(--text-dark); color: #fff; }
+        
+        .section-title { font-family: var(--serif-font); font-weight: 700; font-size: 2.5rem; color: var(--text-dark); margin-bottom: 50px; text-align: center; }
+
+        /* --- 1. HEADER / NAVIGATION --- */
+        header { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(252, 252, 252, 0.95); backdrop-filter: blur(5px); z-index: 1000; border-bottom: 1px solid #eaeaea; }
+        .logo { font-family: var(--serif-font); font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-transform: uppercase; font-size: 13px; font-weight: 500; letter-spacing: 1px; color: var(--text-muted); }
+        .nav-links a:hover { color: var(--text-dark); }
+        .nav-icons { display: flex; gap: 20px; font-size: 14px; }
+
+        /* --- 2. HERO SECTION --- */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 0 5%; }
+        /* Real Image Link from Unsplash */
+        .hero::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1600&auto=format&fit=crop'); background-size: cover; background-position: top; opacity: 0.9; z-index: -1; }
+        
+        .hero-content { text-align: center; color: var(--text-dark); background: rgba(255, 255, 255, 0.8); padding: 50px 70px; }
+        .hero-content h1 { font-family: var(--serif-font); font-size: 4rem; text-transform: uppercase; line-height: 1.1; letter-spacing: -2px; }
+        .hero-content h1 span { display: block; font-weight: 400; font-family: var(--sans-serif); font-size: 0.9rem; letter-spacing: 6px; margin-bottom: 15px; color: var(--text-muted); }
+        .hero-content p { font-size: 1.1rem; margin: 25px 0 40px; color: var(--text-muted); font-weight: 400; }
+
+        /* --- 3. THE COLLECTIONS (GRID) --- */
+        .collections { padding: var(--section-padding); }
+        .collection-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .collection-item { position: relative; height: 600px; overflow: hidden; }
+        .collection-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .collection-item:hover img { transform: scale(1.03); }
+        
+        .collection-text { position: absolute; bottom: 40px; left: 40px; color: white; }
+        .collection-text h2 { font-family: var(--serif-font); font-size: 2rem; margin-bottom: 10px; }
+        .collection-text a { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 2px; }
+
+        /* --- 4. FEATURED PRODUCTS (FLEXBOX) --- */
+        .featured { padding: var(--section-padding); background-color: #fff; }
+        .product-grid { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;}
+        .product-card { flex: 1; min-width: 250px; max-width: 320px; text-align: center; margin-bottom: 30px; }
+        .product-img { position: relative; overflow: hidden; margin-bottom: 20px; height: 400px;}
+        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .product-details h3 { font-size: 16px; font-weight: 500; margin-bottom: 5px; color: var(--text-dark); }
+        .product-details p { color: var(--text-muted); font-size: 14px; font-weight: 700; }
+        .product-card:hover .product-img img { transform: scale(1.03); transition: 0.4s;}
+
+        /* --- 5. THE EDITORIAL / ABOUT --- */
+        .editorial { padding: var(--section-padding); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .editorial-img img { width: 100%; height: 700px; object-fit: cover; box-shadow: 20px 20px 0px #eee;}
+        .editorial-text h3 { font-family: var(--serif-font); font-size: 3rem; margin-bottom: 30px; line-height: 1.2; }
+        .editorial-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 40px; font-weight: 400;}
+
+        /* --- 6. FOOTER --- */
+        footer { padding: 80px 5%; background-color: #111; color: #fff; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+        .footer-col h4 { text-transform: uppercase; font-size: 14px; letter-spacing: 2px; margin-bottom: 20px; color: #999; }
+        .footer-col ul li { margin-bottom: 12px; font-size: 14px; color: #ccc; }
+        .footer-col ul li:hover { color: #fff; }
+        .footer-col input { width: 100%; padding: 12px; background: transparent; border: 1px solid #333; color: white; margin-bottom: 10px;}
+        .footer-col input:focus { border-color: white;}
+
+        /* --- RESPONSIVE DESIGN (MOBILE) --- */
+        @media (max-width: 900px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .collection-grid, .editorial, footer { grid-template-columns: 1fr; }
+            .editorial { gap: 40px; }
+            .editorial-img img { height: 400px; }
+            .nav-links { display: none; } /* Hide for simplicity */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Aura</div>
+        <nav class="nav-links">
+            <a href="#">New In</a>
+            <a href="#">Ready to Wear</a>
+            <a href="#">Accessories</a>
+            <a href="#">The Studio</a>
+        </nav>
+        <div class="nav-icons">
+            <span>Search</span>
+            <span>Bag (1)</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1><span>Introducing</span>Spring // Summer '25</h1>
+            <p>Sculptural silhouettes. Natural textures. Conscious luxury.</p>
+            <a href="#" class="btn">Explore the Collection</a>
+        </div>
+    </section>
+
+    <section class="collections">
+        <h2 class="section-title">The Seasonal Edits</h2>
+        <div class="collection-grid">
+            <div class="collection-item">
+                <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?q=80&w=800&auto=format&fit=crop" alt="Men's Collection">
+                <div class="collection-text">
+                    <h2>Homme</h2>
+                    <a href="#">Shop Men</a>
+                </div>
+            </div>
+            <div class="collection-item">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop" alt="Women's Collection">
+                <div class="collection-text">
+                    <h2>Femme</h2>
+                    <a href="#">Shop Women</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <h2 class="section-title">Essential Pieces</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=600&auto=format&fit=crop" alt="Oversized Merino Sweater">
+                </div>
+                <div class="product-details">
+                    <h3>Oversized Merino Sweater</h3>
+                    <p>$345.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=600&auto=format&fit=crop" alt="The Essential White Shirt">
+                </div>
+                <div class="product-details">
+                    <h3>Essential White Shirt</h3>
+                    <p>$180.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1618333244970-f1a260f88597?q=80&w=600&auto=format&fit=crop" alt="Structured Twill Blazer">
+                </div>
+                <div class="product-details">
+                    <h3>Structured Twill Blazer</h3>
+                    <p>$580.00</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="#" class="btn">View All</a>
+        </div>
+    </section>
+
+    <section class="editorial">
+        <div class="editorial-img">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=900&auto=format&fit=crop" alt="Editorial fashion portrait">
+        </div>
+        <div class="editorial-text">
+            <h3>Crafting Tomorrow's Classics</h3>
+            <p>At Aura Studio, we believe in radical minimalism. Every piece is a conversation between texture, form, and functionality. We prioritize small-batch production using sustainable fabrics like organic linen and regenerative wool.</p>
+            <a href="#" class="btn">Our Philosophy</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <div class="logo">Aura</div>
+        </div>
+        <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+                <li>New Arrivals</li>
+                <li>Best Sellers</li>
+                <li>Men</li>
+                <li>Women</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+                <li>Help Center</li>
+                <li>Shipping & Returns</li>
+                <li>Book an Appointment</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Stay Connected</h4>
+            <p style="font-size: 12px; color: #999; margin-bottom: 10px;">Sign up for early access to collections.</p>
+            <input type="email" placeholder="Your Email">
+            <button class="btn" style="color:white; border-color:#333; font-size:10px; width:100%; padding:10px;">Subscribe</button>
+        </div>
+    </footer>
+
+</body>
+</html>
